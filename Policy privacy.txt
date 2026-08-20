@@ -1,0 +1,287 @@
+================================================================================
+                              SAFE APE - PRIVACY POLICY
+================================================================================
+
+Version:        1.0
+Last updated:   August 20, 2026
+Applies to:     Safe Ape browser extension (Chrome Web Store)
+Source code:    https://github.com/FisaGonicet/safeape
+Contact:        https://github.com/FisaGonicet/safeape/issues
+
+--------------------------------------------------------------------------------
+1. SUMMARY IN PLAIN ENGLISH (TL;DR)
+--------------------------------------------------------------------------------
+
+Safe Ape protects you from scam crypto websites by checking how old a domain
+is before you visit it.
+
+  * The ONLY data that ever leaves your device is a domain name
+    (for example, "example.xyz"), sent over HTTPS to the public RDAP service
+    (rdap.org) to retrieve that domain's public registration date.
+
+  * No full URLs, no page content, no browsing history, no cookies, no
+    personal information, and no device identifiers are ever transmitted
+    anywhere.
+
+  * Your settings, the domain check journal, and history scan results are
+    processed and stored exclusively on your own device using the browser's
+    local storage (chrome.storage.local). They are never synced and never
+    uploaded.
+
+  * No accounts. No analytics. No tracking. No ads. No data sale. Ever.
+
+  * Uninstalling the extension permanently deletes all locally stored data.
+
+
+AT A GLANCE - OUR DATA PRACTICES
+
+  Stored only on your device:    settings, domain check journal,
+                                 history scan results
+  Sent off your device:          public domain names to rdap.org
+                                 (for age verification) - nothing else
+  Personal info and accounts:    none - there is no sign-up at all
+  Passwords, cookies, wallets:   never accessed, never requested
+  Browsing history:              read locally only when you start
+                                 the scan yourself; never transmitted
+  Page content and activity:     never read, never collected
+  Analytics, tracking, ads:      none
+  Sale or sharing of your data:  none
+
+
+--------------------------------------------------------------------------------
+2. SCOPE OF THIS POLICY
+--------------------------------------------------------------------------------
+
+This policy applies solely to the Safe Ape browser extension ("the
+extension"). It describes exactly what data the extension touches, why,
+where that data goes, and how you can delete it.
+
+The extension has a single purpose: protecting users from newly registered,
+potentially fraudulent crypto-related domains. Every permission and every
+data flow described below exists only to serve that purpose.
+
+
+--------------------------------------------------------------------------------
+3. DATA PROCESSED LOCALLY (NEVER LEAVES YOUR DEVICE)
+--------------------------------------------------------------------------------
+
+The following data is processed and stored 100% locally in your browser.
+It is never transmitted, synced, shared, or uploaded:
+
+  a) Extension settings
+     - Protection on/off switch
+     - Block threshold in days (default: 60)
+     - Warning threshold in days (default: 90)
+
+  b) Domain check journal
+     - A rolling list of up to 500 most recent entries, each containing:
+       the checked root domain name (e.g., "example.xyz"), its public
+       registration date, its age in days, and the timestamp of the check.
+     - Stored only in chrome.storage.local on your device.
+     - You can wipe it at any time with the "Clear" button in the popup.
+
+  c) Browsing history (History Scanner feature)
+     - The History Scanner reads your local browsing history (last 90 days)
+       ONLY when you explicitly click the "Scan Browser History" button
+       in the extension popup.
+     - It never runs automatically and never runs in the background.
+     - History entries are filtered locally on your device down to domains
+       with monitored TLDs; all other history entries are ignored instantly
+       and are never read, stored, or transmitted.
+     - Scan results are displayed only to you, inside the popup.
+     - Your browsing history itself NEVER leaves your device.
+
+  d) Links on pages you visit
+     - The content script reads only the "href" attribute of links (<a>
+       tags) on pages you visit, solely to detect links pointing to
+       monitored TLDs.
+     - It does NOT read, collect, or transmit page content, text you type,
+       form data, passwords, cookies, or any other on-page information.
+
+
+--------------------------------------------------------------------------------
+4. DATA TRANSMITTED TO A THIRD PARTY (THE ONLY OUTBOUND DATA)
+--------------------------------------------------------------------------------
+
+To determine a domain's age, the extension queries the public RDAP service:
+
+  * What is sent:    the root domain name only (e.g., "example.xyz")
+  * Where to:        https://rdap.org/domain/<domain>
+  * When:            (1) when you navigate to a website whose domain uses
+                     one of the monitored TLDs, or (2) when you run the
+                     History Scanner manually
+  * How:             encrypted HTTPS requests only
+  * What is NOT sent: full URLs, URL paths, query parameters, page content,
+                     cookies, referrer data, your IP beyond what any normal
+                     HTTPS request reveals, or any personal identifiers
+
+RDAP (Registration Data Access Protocol) returns public domain registration
+data - the same information that is publicly available via WHOIS. The
+registration date of a domain is public record by design of the domain name
+system.
+
+Please note: as with any web request, the RDAP service (and the
+authoritative registry servers it proxies to) technically sees your IP
+address and the queried domain name. We have no control over rdap.org's own
+logging practices; please refer to their website (https://rdap.org) for
+details. This is the extension's ONLY external dependency.
+
+The extension makes NO other network requests. It uses no CDNs, no web
+fonts, no analytics endpoints, no crash reporters, and no update pings.
+
+
+--------------------------------------------------------------------------------
+5. WHAT WE DO NOT COLLECT
+--------------------------------------------------------------------------------
+
+For absolute clarity, the extension does NOT collect, transmit, sell, rent,
+or share:
+
+  * Personally identifiable information (name, email, address, etc.)
+  * Authentication data (passwords, credentials, session tokens, cookies)
+  * Financial or payment information (including wallet addresses, seed
+    phrases, private keys - the extension never asks for them)
+  * Health information
+  * Personal communications (messages, emails, chats)
+  * Location data (precise or coarse)
+  * Web history (it is read locally only during a manual scan you start;
+    it is never transmitted)
+  * User activity (clicks, keystrokes, mouse movements, scrolling)
+  * Website content (text, images, forms you view or fill in)
+  * Device identifiers, fingerprints, or advertising IDs
+  * Usage analytics or telemetry of any kind
+
+There is no account system, no registration, and no sign-in.
+
+
+--------------------------------------------------------------------------------
+6. PERMISSIONS - WHY EACH ONE IS NEEDED
+--------------------------------------------------------------------------------
+
+The extension requests the minimum set of permissions required for its
+single purpose. Here is exactly what each permission does:
+
+  storage
+    Needed to save your settings and the local domain check journal on
+    your device. Not used for anything else. Data is stored via
+    chrome.storage.local and is never synced to any account.
+
+  webNavigation
+    Needed to check a domain's age BEFORE the page loads, so a dangerous
+    domain can be blocked and replaced with a warning page. The extension
+    only looks at the hostname of the main frame and only if it ends with
+    one of the monitored TLDs. All other navigations are ignored.
+
+  history
+    Used EXCLUSIVELY by the History Scanner, and only when you click the
+    "Scan Browser History" button yourself. The history is read locally,
+    filtered to monitored TLDs, and never transmitted. The extension never
+    accesses your history at any other time.
+
+  Host permission: https://rdap.org/*
+    Required to perform RDAP domain age lookups described in Section 4.
+
+  Host permissions for specific TLD patterns (*://*.xyz/*, etc.)
+    Required so the browser delivers navigation events for domains on the
+    monitored TLD list, enabling the pre-load blocking feature.
+
+  Content script on all websites (<all_urls>)
+    Links to risky domains can appear on any website (search results,
+    social networks, forums, messengers). The content script runs on all
+    pages solely to detect such links and display a small warning badge
+    next to them. As described in Section 3(d), it reads only link href
+    attributes and nothing else.
+
+
+--------------------------------------------------------------------------------
+7. THIRD-PARTY SERVICES
+--------------------------------------------------------------------------------
+
+The extension depends on exactly ONE third-party service:
+
+  * rdap.org - a free, public RDAP gateway that proxies domain registration
+    lookups to the authoritative registry RDAP servers. Used only as
+    described in Section 4.
+
+No other third-party services, SDKs, trackers, or advertisers are embedded
+in the extension. The extension contains no remote code: all JavaScript is
+bundled inside the extension package and is auditable in the public source
+repository listed at the top of this document.
+
+
+--------------------------------------------------------------------------------
+8. DATA RETENTION AND DELETION
+--------------------------------------------------------------------------------
+
+  * All extension data lives only in your browser's local storage.
+  * The journal keeps at most the 500 most recent entries; older entries
+    are automatically discarded.
+  * You can delete the entire journal at any time via the "Clear" button
+    in the extension popup.
+  * Uninstalling the extension permanently deletes all of its locally
+    stored data (settings and journal). No copy remains anywhere, because
+    no copy was ever sent anywhere.
+  * Because we hold none of your data on any server, there is nothing for
+    us to delete, export, or hand over upon request.
+
+
+--------------------------------------------------------------------------------
+9. SECURITY MEASURES
+--------------------------------------------------------------------------------
+
+  * All analysis runs locally inside your browser.
+  * The single outbound connection (rdap.org) uses HTTPS encryption only.
+  * The extension is built on Manifest V3 with its default Content Security
+    Policy: no remote code execution, no eval, no inline scripts.
+  * All values displayed on the warning page are sanitized before rendering
+    to prevent injection of malicious content.
+  * The complete source code is public and can be audited by anyone.
+
+
+--------------------------------------------------------------------------------
+10. NO SALE, NO SHARING, NO ADS
+--------------------------------------------------------------------------------
+
+We do not sell, rent, trade, or share any user data with anyone - and since
+the only data that leaves your device is a public domain name sent to a
+public registry service, there is effectively nothing to share. The
+extension displays no advertising and includes no monetization SDKs.
+
+
+--------------------------------------------------------------------------------
+11. CHILDREN'S PRIVACY
+--------------------------------------------------------------------------------
+
+The extension is not directed at children under 13 (or the equivalent age
+of digital consent in your jurisdiction). The extension collects no
+personal information from any user, of any age.
+
+
+--------------------------------------------------------------------------------
+12. CHANGES TO THIS POLICY
+--------------------------------------------------------------------------------
+
+If this policy ever changes, the updated version will be published in the
+project's GitHub repository with a new "Last updated" date. Material
+changes will also be noted in the extension's release notes. Continued use
+of the extension after an update constitutes acceptance of the revised
+policy.
+
+
+--------------------------------------------------------------------------------
+13. CONTACT
+--------------------------------------------------------------------------------
+
+Questions, concerns, or privacy-related requests:
+
+  * Open an issue in the GitHub repository:
+    https://github.com/FisaGonicet/safeape
+
+Because the extension stores no data about you on any server, there is no
+account to delete and no data archive to request - everything is on your
+device and under your control.
+
+
+================================================================================
+END OF PRIVACY POLICY
+================================================================================
