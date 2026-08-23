@@ -199,7 +199,7 @@ single purpose. Here is exactly what each permission does:
 
 The extension depends on exactly ONE third-party service:
 
-  * rdap.org - a free, public RDAP gateway that proxies domain registration
+  * rdap.org - a public RDAP gateway that proxies domain registration
     lookups to the authoritative registry RDAP servers. Used only as
     described in Section 4.
 
